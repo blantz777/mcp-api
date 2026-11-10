@@ -1,0 +1,982 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "mcp-api",
+    "languages": [
+      "batch",
+      "gradle",
+      "java",
+      "shell",
+      "xml"
+    ],
+    "frameworks": [
+      "Jackson",
+      "JUnit",
+      "Gradle"
+    ],
+    "description": "Framework-free MCP tool model shared by the MCP client and server libraries: ToolDefinition, ToolParameter, ToolExecutor and ToolErrors, built on Jackson JsonNode.",
+    "analyzedAt": "2026-11-09T21:00:14.003Z",
+    "gitCommitHash": ""
+  },
+  "nodes": [
+    {
+      "id": "config:build.gradle",
+      "type": "config",
+      "name": "build.gradle",
+      "filePath": "build.gradle",
+      "summary": "Gradle build for the mcp-api Java 21 library: sole API dependency on Jackson databind, JUnit/AssertJ/Mockito tests, Spotless google-java-format before compile, PMD with a custom ruleset, JaCoCo 95% line/branch coverage gate, opt-in OWASP dependency check, Javadoc expansion, and Maven-local publishing as com.lantz:mcp-api.",
+      "tags": [
+        "build-system",
+        "configuration",
+        "gradle",
+        "static-analysis",
+        "publishing"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "PMD requires clearing the default ruleSets when supplying ruleSetFiles; compileJava depends on spotlessApply so sources are auto-formatted on every build."
+    },
+    {
+      "id": "file:gradlew.bat",
+      "type": "file",
+      "name": "gradlew.bat",
+      "filePath": "gradlew.bat",
+      "summary": "Standard Gradle wrapper launcher for Windows that locates a Java runtime via JAVA_HOME or PATH and runs the wrapper JAR with the supplied arguments.",
+      "tags": [
+        "build-system",
+        "script",
+        "gradle-wrapper",
+        "windows"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Batch script control flow uses goto labels (:findJavaFromJavaHome, :execute, :fail, :mainEnd) instead of functions."
+    },
+    {
+      "id": "config:pmd-ruleset.xml",
+      "type": "config",
+      "name": "pmd-ruleset.xml",
+      "filePath": "pmd-ruleset.xml",
+      "summary": "PMD 7 ruleset enabling all Java categories (best practices, code style, design, error-prone, multithreading, performance, security) with targeted exclusions such as GuardLogStatement, LawOfDemeter and AvoidDuplicateLiterals, skipping generated sources.",
+      "tags": [
+        "configuration",
+        "static-analysis",
+        "code-quality",
+        "pmd"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:settings.gradle",
+      "type": "config",
+      "name": "settings.gradle",
+      "filePath": "settings.gradle",
+      "summary": "Gradle settings file naming the single-module root project 'mcp-api'.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "gradle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:gradlew",
+      "type": "file",
+      "name": "gradlew",
+      "filePath": "gradlew",
+      "summary": "Standard Gradle wrapper POSIX shell launcher that locates a Java runtime, resolves APP_HOME and invokes the Gradle wrapper jar to build the project.",
+      "tags": [
+        "build-system",
+        "script",
+        "entry-point",
+        "gradle"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Generated boilerplate; defines small warn/die helpers and handles Cygwin/MSYS/Darwin path quirks."
+    },
+    {
+      "id": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "type": "file",
+      "name": "ToolDefinition.java",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "summary": "Core value class describing a single MCP tool: name, LLM-facing description, ordered parameters, prompt-matching predicate, executor and owning source, with static of() factories.",
+      "tags": [
+        "data-model",
+        "factory",
+        "api",
+        "mcp-tool",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "type": "file",
+      "name": "ToolErrors.java",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "summary": "Utility for marking MCP tool result content as an error via an isError flag on Jackson content blocks and later detecting and stripping that flag.",
+      "tags": [
+        "utility",
+        "error-handling",
+        "serialization",
+        "mcp-tool",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+      "type": "file",
+      "name": "ToolExecutor.java",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+      "summary": "Functional interface defining the tool implementation contract: execute(arguments, memoryKey) returning MCP content as a Jackson ArrayNode.",
+      "tags": [
+        "type-definition",
+        "functional-interface",
+        "mcp-tool",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main/java/com/lantz/mcp/api/ToolParameter.java",
+      "type": "file",
+      "name": "ToolParameter.java",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolParameter.java",
+      "summary": "Java record describing a tool argument (name, description, optional flag, JSON Schema type) with a nested Type enum mapping to and from JSON Schema type names.",
+      "tags": [
+        "data-model",
+        "type-definition",
+        "json-schema",
+        "mcp-tool",
+        "tested"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses a record compact constructor to default a null type to STRING."
+    },
+    {
+      "id": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionAccessorsTest.java",
+      "type": "file",
+      "name": "ToolDefinitionAccessorsTest.java",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolDefinitionAccessorsTest.java",
+      "summary": "JUnit test verifying ToolDefinition accessors return the values passed to the constructor, including source and the default needsNarration.",
+      "tags": [
+        "test",
+        "unit-test",
+        "accessors"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "type": "file",
+      "name": "ToolDefinitionTest.java",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "summary": "Comprehensive JUnit suite for ToolDefinition and ToolParameter covering factory construction, null-argument validation, unmodifiable parameters, predicate matching and executor invocation/exception propagation.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation",
+        "mcp-tool"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/test/java/com/lantz/mcp/api/ToolErrorsTest.java",
+      "type": "file",
+      "name": "ToolErrorsTest.java",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolErrorsTest.java",
+      "summary": "JUnit tests checking that ToolErrors.errorContent marks content as an error and takeError strips the flag, while unmarked, non-object and null content are not errors.",
+      "tags": [
+        "test",
+        "unit-test",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/lantz/mcp/api/ToolExecutorTest.java",
+      "type": "file",
+      "name": "ToolExecutorTest.java",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolExecutorTest.java",
+      "summary": "JUnit test confirming ToolExecutor can be implemented as a lambda and invoked.",
+      "tags": [
+        "test",
+        "unit-test",
+        "functional-interface"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/test/java/com/lantz/mcp/api/ToolParameterTest.java",
+      "type": "file",
+      "name": "ToolParameterTest.java",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolParameterTest.java",
+      "summary": "JUnit tests for ToolParameter constructor defaults (required string) and Type enum round-tripping with JSON Schema type names.",
+      "tags": [
+        "test",
+        "unit-test",
+        "json-schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/mcp/api/ToolDefinition.java:ToolDefinition",
+      "type": "class",
+      "name": "ToolDefinition",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "lineRange": [
+        34,
+        232
+      ],
+      "summary": "Immutable-style MCP tool definition holding routing and execution components; validates non-null fields and copies parameters into an unmodifiable list.",
+      "tags": [
+        "data-model",
+        "mcp-tool",
+        "value-class"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:ToolDefinition",
+      "type": "function",
+      "name": "ToolDefinition",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "lineRange": [
+        56,
+        69
+      ],
+      "summary": "Full constructor enforcing non-null name, description, matcher, executor and source, defensively copying the parameter list.",
+      "tags": [
+        "constructor",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:hasTool",
+      "type": "function",
+      "name": "hasTool",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "lineRange": [
+        174,
+        176
+      ],
+      "summary": "Tests a natural-language prompt against the tool's matcher predicate to decide whether the tool applies.",
+      "tags": [
+        "routing",
+        "predicate"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:executeTool",
+      "type": "function",
+      "name": "executeTool",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "lineRange": [
+        186,
+        188
+      ],
+      "summary": "Delegates tool execution to the configured ToolExecutor with the given arguments and memory key.",
+      "tags": [
+        "execution",
+        "delegation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:of",
+      "type": "function",
+      "name": "of",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "lineRange": [
+        203,
+        231
+      ],
+      "summary": "Overloaded static factories building a ToolDefinition with or without an explicit source identifier.",
+      "tags": [
+        "factory",
+        "builder"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/mcp/api/ToolErrors.java:ToolErrors",
+      "type": "class",
+      "name": "ToolErrors",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "lineRange": [
+        16,
+        54
+      ],
+      "summary": "Non-instantiable helper for the isError flag convention on MCP tool content blocks.",
+      "tags": [
+        "utility",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcp/api/ToolErrors.java:errorContent",
+      "type": "function",
+      "name": "errorContent",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "lineRange": [
+        29,
+        34
+      ],
+      "summary": "Builds a single text content block flagged with isError=true for returning tool errors.",
+      "tags": [
+        "error-handling",
+        "factory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main/java/com/lantz/mcp/api/ToolErrors.java:takeError",
+      "type": "function",
+      "name": "takeError",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "lineRange": [
+        42,
+        53
+      ],
+      "summary": "Scans content blocks, removes any isError flags and reports whether any block was flagged.",
+      "tags": [
+        "error-handling",
+        "detection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/mcp/api/ToolExecutor.java:ToolExecutor",
+      "type": "class",
+      "name": "ToolExecutor",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+      "lineRange": [
+        24,
+        38
+      ],
+      "summary": "Functional interface whose execute method performs a tool's work and returns MCP content blocks.",
+      "tags": [
+        "functional-interface",
+        "contract"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/main/java/com/lantz/mcp/api/ToolParameter.java:ToolParameter",
+      "type": "class",
+      "name": "ToolParameter",
+      "filePath": "src/main/java/com/lantz/mcp/api/ToolParameter.java",
+      "lineRange": [
+        27,
+        103
+      ],
+      "summary": "Record for a tool parameter with name, description, optional flag and JSON Schema Type, plus convenience constructors.",
+      "tags": [
+        "record",
+        "data-model",
+        "json-schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java:ToolDefinitionTest",
+      "type": "class",
+      "name": "ToolDefinitionTest",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "lineRange": [
+        11,
+        206
+      ],
+      "summary": "JUnit test class with 20 cases for ToolDefinition and ToolParameter behavior.",
+      "tags": [
+        "test",
+        "unit-test"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/mcp/api/ToolErrorsTest.java:ToolErrorsTest",
+      "type": "class",
+      "name": "ToolErrorsTest",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolErrorsTest.java",
+      "lineRange": [
+        11,
+        33
+      ],
+      "summary": "JUnit test class for ToolErrors marking and stripping logic.",
+      "tags": [
+        "test",
+        "unit-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/test/java/com/lantz/mcp/api/ToolParameterTest.java:ToolParameterTest",
+      "type": "class",
+      "name": "ToolParameterTest",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolParameterTest.java",
+      "lineRange": [
+        7,
+        29
+      ],
+      "summary": "JUnit test class for ToolParameter defaults and Type mapping.",
+      "tags": [
+        "test",
+        "unit-test"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/mcp/api/ToolDefinitionAccessorsTest.java:accessorsReturnTheConstructorComponents",
+      "type": "function",
+      "name": "accessorsReturnTheConstructorComponents",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolDefinitionAccessorsTest.java",
+      "lineRange": [
+        12,
+        22
+      ],
+      "summary": "Asserts each ToolDefinition accessor returns the constructor argument.",
+      "tags": [
+        "test",
+        "accessors"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java:hasTool_passesPromptVerbatimToPredicate",
+      "type": "function",
+      "name": "hasTool_passesPromptVerbatimToPredicate",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "lineRange": [
+        128,
+        143
+      ],
+      "summary": "Verifies hasTool passes the prompt unchanged to the matcher predicate.",
+      "tags": [
+        "test",
+        "predicate"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java:executeTool_invokesExecutorWithCorrectArguments",
+      "type": "function",
+      "name": "executeTool_invokesExecutorWithCorrectArguments",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "lineRange": [
+        147,
+        171
+      ],
+      "summary": "Verifies executeTool forwards arguments and memory key to the executor and returns its result.",
+      "tags": [
+        "test",
+        "execution"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java:executeTool_propagatesRuntimeException",
+      "type": "function",
+      "name": "executeTool_propagatesRuntimeException",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "lineRange": [
+        173,
+        188
+      ],
+      "summary": "Verifies runtime exceptions from the executor propagate out of executeTool.",
+      "tags": [
+        "test",
+        "exception-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java:executeTool_propagatesCheckedException",
+      "type": "function",
+      "name": "executeTool_propagatesCheckedException",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "lineRange": [
+        190,
+        205
+      ],
+      "summary": "Verifies checked exceptions from the executor propagate out of executeTool.",
+      "tags": [
+        "test",
+        "exception-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/mcp/api/ToolErrorsTest.java:unmarkedNonObjectAndNullContentAreNotErrors",
+      "type": "function",
+      "name": "unmarkedNonObjectAndNullContentAreNotErrors",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolErrorsTest.java",
+      "lineRange": [
+        22,
+        32
+      ],
+      "summary": "Checks takeError returns false for unmarked, non-object and null content.",
+      "tags": [
+        "test",
+        "error-handling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/test/java/com/lantz/mcp/api/ToolParameterTest.java:constructorsDefaultToARequiredStringParameter",
+      "type": "function",
+      "name": "constructorsDefaultToARequiredStringParameter",
+      "filePath": "src/test/java/com/lantz/mcp/api/ToolParameterTest.java",
+      "lineRange": [
+        9,
+        18
+      ],
+      "summary": "Checks ToolParameter convenience constructors default to required STRING type.",
+      "tags": [
+        "test",
+        "defaults"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:build.gradle",
+      "target": "config:pmd-ruleset.xml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:settings.gradle",
+      "target": "config:build.gradle",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:gradlew.bat",
+      "target": "file:gradlew",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:gradlew.bat",
+      "target": "config:build.gradle",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "class:src/main/java/com/lantz/mcp/api/ToolDefinition.java:ToolDefinition",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "class:src/main/java/com/lantz/mcp/api/ToolDefinition.java:ToolDefinition",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:ToolDefinition",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:ToolDefinition",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:hasTool",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:hasTool",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:executeTool",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:executeTool",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:of",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:of",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "target": "class:src/main/java/com/lantz/mcp/api/ToolErrors.java:ToolErrors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "target": "class:src/main/java/com/lantz/mcp/api/ToolErrors.java:ToolErrors",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolErrors.java:errorContent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolErrors.java:errorContent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolErrors.java:takeError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "target": "function:src/main/java/com/lantz/mcp/api/ToolErrors.java:takeError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+      "target": "class:src/main/java/com/lantz/mcp/api/ToolExecutor.java:ToolExecutor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+      "target": "class:src/main/java/com/lantz/mcp/api/ToolExecutor.java:ToolExecutor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolParameter.java",
+      "target": "class:src/main/java/com/lantz/mcp/api/ToolParameter.java:ToolParameter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolParameter.java",
+      "target": "class:src/main/java/com/lantz/mcp/api/ToolParameter.java:ToolParameter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "target": "class:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java:ToolDefinitionTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/mcp/api/ToolErrorsTest.java",
+      "target": "class:src/test/java/com/lantz/mcp/api/ToolErrorsTest.java:ToolErrorsTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/mcp/api/ToolParameterTest.java",
+      "target": "class:src/test/java/com/lantz/mcp/api/ToolParameterTest.java:ToolParameterTest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionAccessorsTest.java",
+      "target": "function:src/test/java/com/lantz/mcp/api/ToolDefinitionAccessorsTest.java:accessorsReturnTheConstructorComponents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "target": "function:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java:hasTool_passesPromptVerbatimToPredicate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "target": "function:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java:executeTool_invokesExecutorWithCorrectArguments",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "target": "function:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java:executeTool_propagatesRuntimeException",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "target": "function:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java:executeTool_propagatesCheckedException",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/mcp/api/ToolErrorsTest.java",
+      "target": "function:src/test/java/com/lantz/mcp/api/ToolErrorsTest.java:unmarkedNonObjectAndNullContentAreNotErrors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/test/java/com/lantz/mcp/api/ToolParameterTest.java",
+      "target": "function:src/test/java/com/lantz/mcp/api/ToolParameterTest.java:constructorsDefaultToARequiredStringParameter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolParameter.java",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:src/main/java/com/lantz/mcp/api/ToolDefinition.java:executeTool",
+      "target": "class:src/main/java/com/lantz/mcp/api/ToolExecutor.java:ToolExecutor",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionAccessorsTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "target": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolParameter.java",
+      "target": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+      "target": "file:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "target": "file:src/test/java/com/lantz/mcp/api/ToolErrorsTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+      "target": "file:src/test/java/com/lantz/mcp/api/ToolExecutorTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/main/java/com/lantz/mcp/api/ToolParameter.java",
+      "target": "file:src/test/java/com/lantz/mcp/api/ToolParameterTest.java",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:tool-model",
+      "name": "MCP Tool Model",
+      "description": "Public Jackson-based MCP tool API shared by client and server libraries: ToolDefinition, ToolParameter, ToolExecutor and ToolErrors.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+        "file:src/main/java/com/lantz/mcp/api/ToolErrors.java",
+        "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+        "file:src/main/java/com/lantz/mcp/api/ToolParameter.java"
+      ]
+    },
+    {
+      "id": "layer:test",
+      "name": "Unit Tests",
+      "description": "JUnit tests covering tool definition validation and accessors, parameter JSON schema output, executor contract, and error serialization.",
+      "nodeIds": [
+        "file:src/test/java/com/lantz/mcp/api/ToolDefinitionAccessorsTest.java",
+        "file:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+        "file:src/test/java/com/lantz/mcp/api/ToolErrorsTest.java",
+        "file:src/test/java/com/lantz/mcp/api/ToolExecutorTest.java",
+        "file:src/test/java/com/lantz/mcp/api/ToolParameterTest.java"
+      ]
+    },
+    {
+      "id": "layer:build-config",
+      "name": "Build and Configuration",
+      "description": "Gradle build and settings scripts, Gradle wrapper launchers, and the PMD static-analysis ruleset used to build, check and publish the library.",
+      "nodeIds": [
+        "config:build.gradle",
+        "file:gradlew.bat",
+        "config:pmd-ruleset.xml",
+        "config:settings.gradle",
+        "file:gradlew"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Setup and Purpose",
+      "description": "There is no README, so start with the build files. settings.gradle names the single-module project 'mcp-api', and build.gradle declares Jackson databind as its only API dependency and publishes the library as com.lantz:mcp-api. That one dependency shows the project's purpose: a small tool model, with no framework, that both the MCP client and server libraries can depend on. Every type in the tour exchanges data as Jackson JsonNode values.",
+      "nodeIds": [
+        "config:settings.gradle",
+        "config:build.gradle"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "ToolDefinition: The Central Type",
+      "description": "ToolDefinition is the core of the library. It describes one MCP tool: its name, a description written for the LLM, an ordered list of parameters, a predicate that matches prompts, the executor that does the work, and the source that owns the tool. hasTool() decides whether the tool applies to a prompt, and executeTool() hands the call to the executor. Static of() factories give callers short ways to build an instance. Every other production class supports this type.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java"
+      ],
+      "languageLesson": "Java has no named or default arguments, so static factory methods like of() take their place. Overloaded factories can fill in defaults and check for nulls in one spot. The constructor stays the single place that builds the object."
+    },
+    {
+      "order": 3,
+      "title": "Describing Tool Arguments",
+      "description": "ToolParameter is the first direct dependency of ToolDefinition. It describes one argument: name, description, whether it is optional, and its JSON Schema type. A nested Type enum converts between Java constants and JSON Schema type names in both directions. A tool's ordered list of parameters is what turns into the input schema an LLM sees when it decides how to call the tool.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/mcp/api/ToolParameter.java"
+      ],
+      "languageLesson": "A Java record is an immutable data carrier: the compiler generates the constructor, accessors, equals, hashCode and toString. A record can still declare extra constructors (here, ones that default to a required string parameter) and nested types such as an enum."
+    },
+    {
+      "order": 4,
+      "title": "The Executor Contract",
+      "description": "ToolExecutor is ToolDefinition's other dependency and is where a tool's actual behaviour goes. Its single method, execute(arguments, memoryKey), takes the call's arguments and returns MCP content as a Jackson ArrayNode. ToolDefinition.executeTool() simply calls it. Keeping the contract this small means a client or server library can supply a tool's implementation as a lambda without depending on any framework.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java"
+      ],
+      "languageLesson": "A functional interface has exactly one abstract method, which lets callers implement it with a lambda or a method reference. The @FunctionalInterface annotation makes the compiler enforce that single-method rule."
+    },
+    {
+      "order": 5,
+      "title": "Signalling Tool Errors",
+      "description": "MCP reports a tool failure as a flag on the result content rather than as an exception that crosses the protocol boundary. ToolErrors.errorContent() marks the Jackson content blocks returned by a ToolExecutor (Step 4) with an isError flag. takeError() later detects that flag and strips it. This gives the client and server libraries one shared rule for how errors are encoded and recognised.",
+      "nodeIds": [
+        "file:src/main/java/com/lantz/mcp/api/ToolErrors.java"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Unit Tests as Specification",
+      "description": "The tests describe exactly how the four classes behave. ToolDefinitionTest is the most connected node in the graph. It covers the factories, rejection of null arguments, the unmodifiable parameter list, how prompts are passed to the predicate, and exceptions propagating from the executor. ToolParameterTest checks the default constructors and Type round-trips, and ToolErrorsTest checks that unmarked, non-object and null content is not treated as an error.",
+      "nodeIds": [
+        "file:src/test/java/com/lantz/mcp/api/ToolDefinitionTest.java",
+        "file:src/test/java/com/lantz/mcp/api/ToolDefinitionAccessorsTest.java",
+        "file:src/test/java/com/lantz/mcp/api/ToolParameterTest.java",
+        "file:src/test/java/com/lantz/mcp/api/ToolErrorsTest.java",
+        "file:src/test/java/com/lantz/mcp/api/ToolExecutorTest.java"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Quality Gates and Build Tooling",
+      "description": "Back in build.gradle from Step 1, several quality gates keep this shared API strict. Spotless applies google-java-format before compiling, PMD runs with pmd-ruleset.xml, and JaCoCo fails the build if line or branch coverage drops below 95%, which is why the tests in Step 6 are so thorough. The gradlew and gradlew.bat wrapper scripts let anyone run the build with a pinned Gradle version, without installing Gradle first.",
+      "nodeIds": [
+        "config:pmd-ruleset.xml",
+        "config:build.gradle",
+        "file:gradlew",
+        "file:gradlew.bat"
+      ],
+      "languageLesson": "The Gradle wrapper (gradlew/gradlew.bat plus gradle/wrapper) pins the Gradle version for the project and downloads it on first use, so every developer and CI run builds with the same tool version."
+    }
+  ]
+}
