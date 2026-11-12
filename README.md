@@ -1,7 +1,7 @@
 # mcp-api
 
 `com.lantz:mcp-api` — the framework-free tool model shared by the MCP libraries and the services
-that define tools. Plain Java 21; its only dependency is Jackson (`jackson-databind`, exposed as
+that define tools. Plain Java 27; its only dependency is Jackson (`jackson-databind`, exposed as
 `api`, for the JSON arguments and content blocks).
 
 A tool is described once, with this model, and then served or consumed through MCP by the other
@@ -31,7 +31,7 @@ ToolDefinition weather = ToolDefinition.of(
 ## Build
 
 ```bash
-./gradlew check                # Spotless, PMD 7.3.0, tests, JaCoCo LINE+BRANCH >= 95%
+./gradlew check                # Spotless, PMD 7.29.0, tests, JaCoCo LINE+BRANCH >= 95%
 ```
 
 Build it with everything that uses it through the composite build: `cd ~/git/ai/cluster-build &&
