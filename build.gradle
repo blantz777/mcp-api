@@ -57,7 +57,7 @@ repositories {
 }
 
 ext {
-    jacksonVersion = '2.21.4'
+    jacksonVersion = '2.21.8'
 }
 
 dependencies {
