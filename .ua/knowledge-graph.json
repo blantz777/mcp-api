@@ -6,6 +6,7 @@
       "batch",
       "gradle",
       "java",
+      "markdown",
       "shell",
       "xml"
     ],
@@ -14,56 +15,11 @@
       "JUnit",
       "Gradle"
     ],
-    "description": "Framework-free MCP tool model shared by the MCP client and server libraries: ToolDefinition, ToolParameter, ToolExecutor and ToolErrors, built on Jackson JsonNode.",
-    "analyzedAt": "2026-11-09T21:00:14.003Z",
-    "gitCommitHash": ""
+    "description": "Framework-free Java 27 MCP tool model shared by the MCP client and server libraries: ToolDefinition, ToolParameter, ToolExecutor and ToolErrors, built on Jackson JsonNode.",
+    "analyzedAt": "2026-11-13T19:39:20Z",
+    "gitCommitHash": "48e25e102792e0f1724e49a8f9869eab18ffb8ae"
   },
   "nodes": [
-    {
-      "id": "config:build.gradle",
-      "type": "config",
-      "name": "build.gradle",
-      "filePath": "build.gradle",
-      "summary": "Gradle build for the mcp-api Java 21 library: sole API dependency on Jackson databind, JUnit/AssertJ/Mockito tests, Spotless google-java-format before compile, PMD with a custom ruleset, JaCoCo 95% line/branch coverage gate, opt-in OWASP dependency check, Javadoc expansion, and Maven-local publishing as com.lantz:mcp-api.",
-      "tags": [
-        "build-system",
-        "configuration",
-        "gradle",
-        "static-analysis",
-        "publishing"
-      ],
-      "complexity": "moderate",
-      "languageNotes": "PMD requires clearing the default ruleSets when supplying ruleSetFiles; compileJava depends on spotlessApply so sources are auto-formatted on every build."
-    },
-    {
-      "id": "file:gradlew.bat",
-      "type": "file",
-      "name": "gradlew.bat",
-      "filePath": "gradlew.bat",
-      "summary": "Standard Gradle wrapper launcher for Windows that locates a Java runtime via JAVA_HOME or PATH and runs the wrapper JAR with the supplied arguments.",
-      "tags": [
-        "build-system",
-        "script",
-        "gradle-wrapper",
-        "windows"
-      ],
-      "complexity": "simple",
-      "languageNotes": "Batch script control flow uses goto labels (:findJavaFromJavaHome, :execute, :fail, :mainEnd) instead of functions."
-    },
-    {
-      "id": "config:pmd-ruleset.xml",
-      "type": "config",
-      "name": "pmd-ruleset.xml",
-      "filePath": "pmd-ruleset.xml",
-      "summary": "PMD 7 ruleset enabling all Java categories (best practices, code style, design, error-prone, multithreading, performance, security) with targeted exclusions such as GuardLogStatement, LawOfDemeter and AvoidDuplicateLiterals, skipping generated sources.",
-      "tags": [
-        "configuration",
-        "static-analysis",
-        "code-quality",
-        "pmd"
-      ],
-      "complexity": "simple"
-    },
     {
       "id": "config:settings.gradle",
       "type": "config",
@@ -76,21 +32,6 @@
         "gradle"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "file:gradlew",
-      "type": "file",
-      "name": "gradlew",
-      "filePath": "gradlew",
-      "summary": "Standard Gradle wrapper POSIX shell launcher that locates a Java runtime, resolves APP_HOME and invokes the Gradle wrapper jar to build the project.",
-      "tags": [
-        "build-system",
-        "script",
-        "entry-point",
-        "gradle"
-      ],
-      "complexity": "complex",
-      "languageNotes": "Generated boilerplate; defines small warn/die helpers and handles Cygwin/MSYS/Darwin path quirks."
     },
     {
       "id": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
@@ -539,58 +480,83 @@
         "defaults"
       ],
       "complexity": "simple"
+    },
+    {
+      "id": "config:build.gradle",
+      "type": "config",
+      "name": "build.gradle",
+      "filePath": "build.gradle",
+      "summary": "Gradle build for the mcp-api Java 27 library: sole API dependency on Jackson databind 2.21.8, JUnit/AssertJ/Mockito tests, Spotless 8.10.4 google-java-format before compile, PMD 7.29.0 with a custom ruleset, JaCoCo 95% line/branch coverage gate, opt-in OWASP dependency check, Javadoc expansion, and Maven-local publishing as com.lantz:mcp-api.",
+      "tags": [
+        "build-system",
+        "configuration",
+        "gradle",
+        "static-analysis",
+        "publishing"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "PMD requires clearing the default ruleSets when supplying ruleSetFiles; compileJava depends on spotlessApply so sources are auto-formatted on every build."
+    },
+    {
+      "id": "file:gradlew.bat",
+      "type": "file",
+      "name": "gradlew.bat",
+      "filePath": "gradlew.bat",
+      "summary": "Standard Gradle wrapper launcher for Windows that locates a Java runtime via JAVA_HOME or PATH and runs the wrapper JAR with the supplied arguments.",
+      "tags": [
+        "build-system",
+        "script",
+        "gradle-wrapper",
+        "windows"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Batch script control flow uses goto labels (:findJavaFromJavaHome, :execute, :fail, :mainEnd) instead of functions."
+    },
+    {
+      "id": "config:pmd-ruleset.xml",
+      "type": "config",
+      "name": "pmd-ruleset.xml",
+      "filePath": "pmd-ruleset.xml",
+      "summary": "PMD 7.29 ruleset enabling all Java categories (best practices, code style, design, error-prone, multithreading, performance, security) with targeted exclusions such as GuardLogStatement, LawOfDemeter and AvoidDuplicateLiterals, plus the rules added since PMD 7.3 so the original policy holds on Java 27; skips generated sources.",
+      "tags": [
+        "configuration",
+        "static-analysis",
+        "code-quality",
+        "pmd"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Library overview of com.lantz:mcp-api: the framework-free Java 27 tool model shared by mcpserver and mcpclient, a per-type table (ToolDefinition, ToolParameter, ToolExecutor, ToolErrors), a ToolDefinition.of example and composite-build instructions.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "mcp"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:gradlew",
+      "type": "file",
+      "name": "gradlew",
+      "filePath": "gradlew",
+      "summary": "Standard Gradle wrapper POSIX shell launcher that locates a Java runtime, resolves APP_HOME and invokes the Gradle wrapper jar to build the project.",
+      "tags": [
+        "build-system",
+        "script",
+        "entry-point",
+        "gradle"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Generated boilerplate; defines small warn/die helpers and handles Cygwin/MSYS/Darwin path quirks."
     }
   ],
   "edges": [
-    {
-      "source": "config:build.gradle",
-      "target": "config:pmd-ruleset.xml",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:build.gradle",
-      "target": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:build.gradle",
-      "target": "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:pmd-ruleset.xml",
-      "target": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:settings.gradle",
-      "target": "config:build.gradle",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:gradlew.bat",
-      "target": "file:gradlew",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:gradlew.bat",
-      "target": "config:build.gradle",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
     {
       "source": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
       "target": "class:src/main/java/com/lantz/mcp/api/ToolDefinition.java:ToolDefinition",
@@ -870,6 +836,90 @@
       "type": "tested_by",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "config:pmd-ruleset.xml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:build.gradle",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pmd-ruleset.xml",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:settings.gradle",
+      "target": "config:build.gradle",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:gradlew.bat",
+      "target": "file:gradlew",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:gradlew.bat",
+      "target": "config:build.gradle",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolDefinition.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolParameter.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolExecutor.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main/java/com/lantz/mcp/api/ToolErrors.java",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:build.gradle",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
     }
   ],
   "layers": [
@@ -899,13 +949,14 @@
     {
       "id": "layer:build-config",
       "name": "Build and Configuration",
-      "description": "Gradle build and settings scripts, Gradle wrapper launchers, and the PMD static-analysis ruleset used to build, check and publish the library.",
+      "description": "Project README, Gradle build and settings scripts, Gradle wrapper launchers, and the PMD static-analysis ruleset used to build, check and publish the library.",
       "nodeIds": [
         "config:build.gradle",
         "file:gradlew.bat",
         "config:pmd-ruleset.xml",
         "config:settings.gradle",
-        "file:gradlew"
+        "file:gradlew",
+        "document:README.md"
       ]
     }
   ],
@@ -913,8 +964,9 @@
     {
       "order": 1,
       "title": "Project Setup and Purpose",
-      "description": "There is no README, so start with the build files. settings.gradle names the single-module project 'mcp-api', and build.gradle declares Jackson databind as its only API dependency and publishes the library as com.lantz:mcp-api. That one dependency shows the project's purpose: a small tool model, with no framework, that both the MCP client and server libraries can depend on. Every type in the tour exchanges data as Jackson JsonNode values.",
+      "description": "Start with the README: it explains that mcp-api is the tool model shared by mcpserver (which serves ToolDefinitions over MCP) and mcpclient (which turns a remote server's tools back into ToolDefinitions), with a table of the four types. settings.gradle names the single-module project 'mcp-api', and build.gradle declares Jackson databind as its only API dependency and publishes the library as com.lantz:mcp-api. That one dependency shows the project's purpose: a small tool model, with no framework, that both the MCP client and server libraries can depend on. Every type in the tour exchanges data as Jackson JsonNode values.",
       "nodeIds": [
+        "document:README.md",
         "config:settings.gradle",
         "config:build.gradle"
       ]
@@ -969,7 +1021,7 @@
     {
       "order": 7,
       "title": "Quality Gates and Build Tooling",
-      "description": "Back in build.gradle from Step 1, several quality gates keep this shared API strict. Spotless applies google-java-format before compiling, PMD runs with pmd-ruleset.xml, and JaCoCo fails the build if line or branch coverage drops below 95%, which is why the tests in Step 6 are so thorough. The gradlew and gradlew.bat wrapper scripts let anyone run the build with a pinned Gradle version, without installing Gradle first.",
+      "description": "Back in build.gradle from Step 1, several quality gates keep this shared API strict on Java 27. Spotless applies google-java-format before compiling, PMD 7.29 runs with pmd-ruleset.xml (which excludes rules added since 7.3 to keep the original policy), and JaCoCo fails the build if line or branch coverage drops below 95%, which is why the tests in Step 6 are so thorough. The gradlew and gradlew.bat wrapper scripts let anyone run the build with a pinned Gradle version, without installing Gradle first.",
       "nodeIds": [
         "config:pmd-ruleset.xml",
         "config:build.gradle",
