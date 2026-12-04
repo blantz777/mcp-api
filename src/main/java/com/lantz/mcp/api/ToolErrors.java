@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Carries a tool's error status through the content-block {@link ArrayNode} that {@link
@@ -39,7 +40,7 @@ public final class ToolErrors {
    * @param content the tool's content blocks; may be {@code null}
    * @return {@code true} when the content reported a tool failure
    */
-  public static boolean takeError(final ArrayNode content) {
+  public static boolean takeError(final @Nullable ArrayNode content) {
     boolean error = false;
     if (content != null) {
       for (final JsonNode block : content) {
