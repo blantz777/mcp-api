@@ -2,6 +2,7 @@ package com.lantz.mcp.api;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Executes a {@link ToolDefinition} and returns MCP content blocks.
@@ -28,11 +29,12 @@ public interface ToolExecutor {
    * Executes the tool with the supplied arguments and returns MCP content blocks.
    *
    * @param arguments JSON object of tool arguments from the MCP {@code tools/call} request
-   * @param memoryKey session key for sub-agent chat-memory continuity
+   * @param memoryKey session key for sub-agent chat-memory continuity, or {@code null} when the
+   *     caller keeps no chat memory
    * @return MCP content-block array containing one or more content objects (e.g. {@code
    *     [{"type":"text","text":"..."}]})
    * @throws Exception if the tool fails; the transport layer will convert this to a tool-result
    *     response with {@code isError: true}
    */
-  ArrayNode execute(JsonNode arguments, String memoryKey) throws Exception;
+  ArrayNode execute(JsonNode arguments, @Nullable String memoryKey) throws Exception;
 }
