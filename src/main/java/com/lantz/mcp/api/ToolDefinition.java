@@ -55,6 +55,38 @@ public class ToolDefinition {
   private final Predicate<String> matcher;
   private final ToolExecutor executor;
   private final String source;
+  private final ToolEffect effect;
+
+  /**
+   * Creates a fully configured tool definition that also says what calling it does.
+   *
+   * @param name the MCP tool identifier; must not be {@code null}
+   * @param description human-readable description shown to the LLM in {@code tools/list}; must not
+   *     be {@code null}
+   * @param parameters ordered list of {@link ToolParameter} instances; pass an empty list if the
+   *     tool takes no arguments
+   * @param matcher predicate that returns {@code true} when a natural-language prompt warrants
+   *     calling this tool
+   * @param executor implementation that performs the tool's work; must not be {@code null}
+   * @param source identifier of the MCP server or system that owns this tool; never {@code null}
+   * @param effect whether the tool reads, writes or destroys; never {@code null}
+   */
+  public ToolDefinition(
+      final String name,
+      final String description,
+      final List<ToolParameter> parameters,
+      final Predicate<String> matcher,
+      final ToolExecutor executor,
+      final String source,
+      final ToolEffect effect) {
+    this.name = Objects.requireNonNull(name, "name");
+    this.description = Objects.requireNonNull(description, "description");
+    this.parameters = List.copyOf(parameters);
+    this.matcher = Objects.requireNonNull(matcher, "matcher");
+    this.executor = Objects.requireNonNull(executor, "executor");
+    this.source = Objects.requireNonNull(source, "source");
+    this.effect = Objects.requireNonNull(effect, "effect");
+  }
 
   /**
    * Creates a fully configured tool definition with an explicit source identifier.
@@ -76,12 +108,7 @@ public class ToolDefinition {
       final Predicate<String> matcher,
       final ToolExecutor executor,
       final String source) {
-    this.name = Objects.requireNonNull(name, "name");
-    this.description = Objects.requireNonNull(description, "description");
-    this.parameters = List.copyOf(parameters);
-    this.matcher = Objects.requireNonNull(matcher, "matcher");
-    this.executor = Objects.requireNonNull(executor, "executor");
-    this.source = Objects.requireNonNull(source, "source");
+    this(name, description, parameters, matcher, executor, source, ToolEffect.UNSTATED);
   }
 
   /**
@@ -177,6 +204,26 @@ public class ToolDefinition {
    */
   public String source() {
     return source;
+  }
+
+  /**
+   * What calling the tool does: reads, writes or destroys.
+   *
+   * @return the effect; {@link ToolEffect#UNSTATED} unless one was given
+   */
+  public ToolEffect effect() {
+    return effect;
+  }
+
+  /**
+   * The same tool with its effect stated. The copy is a plain {@code ToolDefinition}: a subclass
+   * that adds behaviour should pass the effect to its own constructor instead.
+   *
+   * @param stated whether the tool reads, writes or destroys
+   * @return a copy that reports {@code stated}
+   */
+  public ToolDefinition withEffect(final ToolEffect stated) {
+    return new ToolDefinition(name, description, parameters, matcher, executor, source, stated);
   }
 
   // ── Runtime ───────────────────────────────────────────────────────────────

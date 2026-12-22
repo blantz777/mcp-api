@@ -36,4 +36,31 @@ class ToolDefinitionAccessorsTest {
     assertThat(def.source()).isEqualTo("srv");
     assertThat(def.needsNarration()).isFalse();
   }
+
+  @Test
+  void effectIsUnstatedUntilGiven() {
+    final ToolExecutor executor = (args, key) -> JsonNodeFactory.instance.arrayNode();
+    final Predicate<String> matcher = p -> true;
+    final ToolDefinition def =
+        ToolDefinition.of("t", "d", List.of(new ToolParameter("a", "b")), matcher, executor, "srv");
+    assertThat(def.effect()).isEqualTo(ToolEffect.UNSTATED);
+
+    final ToolDefinition reads = def.withEffect(ToolEffect.READS);
+    assertThat(reads.effect()).isEqualTo(ToolEffect.READS);
+    assertThat(reads.name()).isEqualTo("t");
+    assertThat(reads.description()).isEqualTo("d");
+    assertThat(reads.parameters()).containsExactly(new ToolParameter("a", "b"));
+    assertThat(reads.matcher()).isSameAs(matcher);
+    assertThat(reads.executor()).isSameAs(executor);
+    assertThat(reads.source()).isEqualTo("srv");
+    assertThat(def.effect()).isEqualTo(ToolEffect.UNSTATED);
+  }
+
+  @Test
+  void onlyReadingIsReadOnly() {
+    assertThat(ToolEffect.READS.readOnly()).isTrue();
+    assertThat(ToolEffect.WRITES.readOnly()).isFalse();
+    assertThat(ToolEffect.DESTROYS.readOnly()).isFalse();
+    assertThat(ToolEffect.UNSTATED.readOnly()).isFalse();
+  }
 }

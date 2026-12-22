@@ -17,6 +17,7 @@ mcp-api ──► mcpserver  (serves ToolDefinitions over MCP: Ai-router, git-ag
 | `ToolDefinition` | One tool: `name`, LLM-facing `description`, ordered `parameters`, a prompt `matcher` predicate (`hasTool(prompt)`), the `executor`, `needsNarration`, and `source` (the server that owns it; `"internal"` by default). `executeTool(arguments, memoryKey)` runs it and returns MCP content blocks. Built with `ToolDefinition.of(...)` |
 | `ToolParameter` | Record `(name, description, optional, type)`; `Type` is `STRING`, `INTEGER`, `NUMBER` or `BOOLEAN` (`jsonName()` / `fromJson()` map to JSON Schema; anything unknown reads as `STRING`). Short constructors default to a required string |
 | `ToolExecutor` | Functional interface `(JsonNode arguments, String memoryKey) → ArrayNode` content blocks; may throw checked exceptions |
+| `ToolEffect` | What calling a tool does: `UNSTATED` (the default), `READS`, `WRITES` or `DESTROYS`; `readOnly()` is true only for `READS`. `ToolDefinition.effect()` reports it, `withEffect(...)` or the seven-argument constructor sets it. mcpserver reports it as the tool's MCP annotations, and a server can leave out the tools it must not offer (forgejo-mcp's read-only mode) |
 | `ToolErrors` | Marks a result as a tool error without changing the return type: `errorContent(message)` builds a text block flagged `isError`, and `takeError(content)` strips the flag and reports whether it was set (mcpserver turns that into the MCP result's `isError: true`) |
 
 ```java
