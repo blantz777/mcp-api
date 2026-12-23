@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU Lesser General Public License along
  * with this library. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.mcp.api;
+package net.blantz.mcp.api;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;

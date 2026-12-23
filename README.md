@@ -1,6 +1,6 @@
 # mcp-api
 
-`com.lantz:mcp-api` — the framework-free tool model shared by the MCP libraries and the services
+`net.blantz:mcp-api` — the framework-free tool model shared by the MCP libraries and the services
 that define tools. Plain Java 27; its only dependency is Jackson (`jackson-databind`, exposed as
 `api`, for the JSON arguments and content blocks).
 
@@ -37,7 +37,7 @@ ToolDefinition weather = ToolDefinition.of(
 
 Build it with everything that uses it through the composite build: `cd ~/git/ai/cluster-build &&
 ./check-all.sh mcp-api` (mcp-api, mcpclient, mcpserver, mcpsample, git-agent, Ai-router — they get
-this source directly). Built on its own, a consumer resolves `com.lantz:mcp-api:1.0.1-SNAPSHOT` from
+this source directly). Built on its own, a consumer resolves `net.blantz:mcp-api:1.0.1-SNAPSHOT` from
 the `ai` org's Maven registry on Forgejo, where CI publishes it after a passing push to master
 (`./gradlew publishLibraries` in cluster-build publishes by hand).
 
